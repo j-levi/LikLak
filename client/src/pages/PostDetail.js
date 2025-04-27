@@ -1,27 +1,23 @@
 // src/pages/PostDetail.js
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../client';
-import CommentItem    from '../components/CommentItem';
+import CommentItem from '../components/CommentItem';
 import '../forms.css';
 
 export default function PostDetail() {
-  const { id } = useParams();
-  const [post, setPost]             = useState(null);
-  const [comments, setComments]     = useState([]);
+  const { id }    = useParams();
+  const nav       = useNavigate();
+  const [post, setPost]           = useState(null);
+  const [comments, setComments]   = useState([]);
   const [newComment, setNewComment] = useState('');
 
   useEffect(() => {
     (async () => {
-      // fetch post
       const { data: p } = await supabase
-        .from('posts')
-        .select()
-        .eq('id', id)
-        .single();
+        .from('posts').select().eq('id', id).single();
       setPost(p);
 
-      // fetch comments
       const { data: c } = await supabase
         .from('comments')
         .select()
@@ -33,15 +29,11 @@ export default function PostDetail() {
 
   const addComment = async e => {
     e.preventDefault();
-    // wrap payload in an array!
     const { data: c, error } = await supabase
       .from('comments')
       .insert([{ post_id: id, content: newComment }])
       .select();
-    if (error) {
-      console.error('Insert error:', error);
-      return;
-    }
+    if (error) return console.error(error);
     setComments([...comments, c[0]]);
     setNewComment('');
   };
@@ -52,6 +44,11 @@ export default function PostDetail() {
       .update({ upvotes: post.upvotes + 1 })
       .eq('id', id);
     setPost({ ...post, upvotes: post.upvotes + 1 });
+  };
+
+  const del = async () => {
+    await supabase.from('posts').delete().eq('id', id);
+    nav('/');
   };
 
   if (!post) return <p>Loading…</p>;
@@ -70,6 +67,7 @@ export default function PostDetail() {
         <p className="meta">
           {new Date(post.created_at).toLocaleString()} · ↑{post.upvotes}
         </p>
+
         {post.image_url && (
           <img
             src={post.image_url}
@@ -85,19 +83,25 @@ export default function PostDetail() {
 
         <div style={{ display: 'flex', gap: '.5rem', margin: '1rem 0' }}>
           <button onClick={upvote}>Upvote</button>
+
           <Link to={`/posts/${id}/edit`}>
             <button>Edit</button>
           </Link>
+
+          <button className="delete" onClick={del}>
+            Delete
+          </button>
+
           <Link to="/">
             <button>Back</button>
           </Link>
         </div>
 
-        <hr/>
+        <hr />
 
         <h2>Comments</h2>
         {comments.map(c => (
-          <CommentItem key={c.id} comment={c}/>
+          <CommentItem key={c.id} comment={c} />
         ))}
 
         <form onSubmit={addComment} style={{ marginTop: '1rem' }}>
@@ -114,4 +118,3 @@ export default function PostDetail() {
     </div>
   );
 }
-
