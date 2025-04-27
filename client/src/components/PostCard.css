@@ -1,0 +1,56 @@
+.post-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+  }
+  .post-card .thumb {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+  }
+  .post-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+    color: #004a9f;
+  }
+  .post-card .meta {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: auto;
+  }
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .actions a,
+  .actions button {
+    flex: 1;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+  .actions a {
+    background: #ffd700;
+    color: #004a9f;
+  }
+  .actions a:hover { background: #e6c200; }
+  .actions button {
+    background: #004a9f;
+    color: #fff;
+  }
+  .actions button:hover { background: #003771; }
+  .actions button.delete {
+    background: #b30000;
+  }
+  .actions button.delete:hover {
+    background: #800000;
+  }
+  
