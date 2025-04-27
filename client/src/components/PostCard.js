@@ -1,3 +1,4 @@
+//PostCard.js
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../client';
 import './PostCard.css';

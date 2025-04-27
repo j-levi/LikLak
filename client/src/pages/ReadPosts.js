@@ -1,3 +1,4 @@
+//ReadPosts.js
 import { useEffect, useState } from 'react';
 import { supabase } from '../client';
 import PostCard       from '../components/PostCard';

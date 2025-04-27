@@ -1,3 +1,4 @@
+//CommentItem.js
 import './CommentItem.css';
 
 export default function CommentItem({ comment }) {

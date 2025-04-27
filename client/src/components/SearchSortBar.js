@@ -1,3 +1,4 @@
+//SearchSortBar.js
 import './SearchSortBar.css';
 
 export default function SearchSortBar({ search, setSearch, sort, setSort }) {

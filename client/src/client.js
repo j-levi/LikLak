@@ -1,3 +1,4 @@
+//client.js
 import { createClient } from '@supabase/supabase-js';
 
 const URL = 'https://wfltylqzvxmtcurqspuz.supabase.co'; // Make sure this is wrapped in quotes
