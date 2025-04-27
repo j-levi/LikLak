@@ -1,21 +1,18 @@
-//EditPost.js
+// src/pages/EditPost.js
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../client';
 import '../forms.css';
 
 export default function EditPost() {
-  const { id } = useParams();
-  const nav     = useNavigate();
+  const { id }    = useParams();
+  const nav       = useNavigate();
   const [form, setForm] = useState(null);
 
   useEffect(() => {
     (async () => {
       const { data } = await supabase
-        .from('posts')
-        .select()
-        .eq('id', id)
-        .single();
+        .from('posts').select().eq('id', id).single();
       setForm(data);
     })();
   }, [id]);
@@ -40,21 +37,22 @@ export default function EditPost() {
       <form onSubmit={update}>
         <input
           value={form.title}
-          onChange={e=>setForm({...form, title:e.target.value})}
+          onChange={e => setForm({ ...form, title: e.target.value })}
           required
         />
         <textarea
+          placeholder="Content (optional)"
           rows={4}
           value={form.content}
-          onChange={e=>setForm({...form, content:e.target.value})}
+          onChange={e => setForm({ ...form, content: e.target.value })}
         />
         <input
+          placeholder="Image URL (optional)"
           value={form.image_url}
-          onChange={e=>setForm({...form, image_url:e.target.value})}
+          onChange={e => setForm({ ...form, image_url: e.target.value })}
         />
         <button type="submit">Save Changes</button>
       </form>
     </div>
   );
 }
-
