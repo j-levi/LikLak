@@ -1,8 +1,8 @@
-//ReadPosts.js
+// src/pages/ReadPosts.js
 import { useEffect, useState } from 'react';
 import { supabase } from '../client';
-import PostCard       from '../components/PostCard';
-import SearchSortBar  from '../components/SearchSortBar';
+import PostCard      from '../components/PostCard';
+import SearchSortBar from '../components/SearchSortBar';
 
 export default function ReadPosts() {
   const [posts, setPosts]   = useState([]);
@@ -11,25 +11,43 @@ export default function ReadPosts() {
 
   useEffect(() => {
     (async () => {
-      const { data } = await supabase
+      let query = supabase
         .from('posts')
         .select()
-        .order(sort, { ascending: sort==='created_at' })
         .ilike('title', `%${search}%`);
-      setPosts(data || []);
+
+      if (sort === 'upvotes') {
+        // Top: highest upvotes, then newest among ties
+        query = query
+          .order('upvotes',    { ascending: false })
+          .order('created_at', { ascending: false });
+      } else {
+        // Newest: newest first
+        query = query.order('created_at', { ascending: false });
+      }
+
+      const { data, error } = await query;
+      if (error) {
+        console.error('ReadPosts error:', error);
+        setPosts([]);
+      } else {
+        setPosts(data);
+      }
     })();
   }, [search, sort]);
 
-  const remove = id => setPosts(posts.filter(p=>p.id!==id));
+  const remove = id => setPosts(posts.filter(p => p.id !== id));
 
   return (
     <>
       <SearchSortBar
-        search={search} setSearch={setSearch}
-        sort={sort}     setSort={setSort}
+        search={search}
+        setSearch={setSearch}
+        sort={sort}
+        setSort={setSort}
       />
       <div className="grid">
-        {posts.map(p=>(
+        {posts.map(p => (
           <PostCard key={p.id} post={p} onDelete={remove}/>
         ))}
       </div>
