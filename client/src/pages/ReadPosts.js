@@ -7,7 +7,16 @@ import SearchSortBar from '../components/SearchSortBar';
 export default function ReadPosts() {
   const [posts, setPosts]   = useState([]);
   const [search, setSearch] = useState('');
-  const [sort, setSort]     = useState('created_at');
+
+  // initialize sort from localStorage (fall back to 'created_at')
+  const [sort, setSort] = useState(() =>
+    window.localStorage.getItem('sort') || 'created_at'
+  );
+
+  // whenever sort changes, persist it
+  useEffect(() => {
+    window.localStorage.setItem('sort', sort);
+  }, [sort]);
 
   useEffect(() => {
     (async () => {
@@ -17,12 +26,10 @@ export default function ReadPosts() {
         .ilike('title', `%${search}%`);
 
       if (sort === 'upvotes') {
-        // Top: highest upvotes, then newest among ties
         query = query
           .order('upvotes',    { ascending: false })
           .order('created_at', { ascending: false });
       } else {
-        // Newest: newest first
         query = query.order('created_at', { ascending: false });
       }
 
@@ -41,10 +48,8 @@ export default function ReadPosts() {
   return (
     <>
       <SearchSortBar
-        search={search}
-        setSearch={setSearch}
-        sort={sort}
-        setSort={setSort}
+        search={search} setSearch={setSearch}
+        sort={sort}     setSort={setSort}
       />
       <div className="grid">
         {posts.map(p => (
