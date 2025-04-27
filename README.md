@@ -1,10 +1,10 @@
-# Web Development Final Project - *Name of App Here*
+# Web Development Final Project - *LikLak*
 
-Submitted by: **Your Name Here**
+Submitted by: **JAMES LEVI**
 
-This web app: **insert description**
+This web app: **The Web app allows user to share their anonymous thoughts on campus! Users can post, upvote posts, comment on posts, delete posts and edit posts as well! Each post includes a title, and an optional description and optional image URL**
 
-Time spent: **X** hours spent in total
+Time spent: **55** hours spent in total
 
 ## Required Features
 
@@ -81,6 +81,9 @@ GIF created with KAP
 ## Notes
 
 Describe any challenges encountered while building the app.
+1) Learning how to connect the two tables: Posts and Comments
+2) Using Render to host the web application, choosing the root file 
+Those were the two main challenges, although they were quite surmountable.
 
 ## License
 
