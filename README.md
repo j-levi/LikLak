@@ -6,6 +6,8 @@ This web app: **The Web app allows user to share their anonymous thoughts on cam
 
 Time spent: **55** hours spent in total
 
+URL FOR THE PROJECT: https://liklak.onrender.com
+
 ## Required Features
 
 The following **required** functionality is completed:
