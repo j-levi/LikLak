@@ -73,6 +73,11 @@ Here's a walkthrough of implemented user stories:
 
 <img src='client/public/preview.gif' title='Video Walkthrough' width='' alt='Video Walkthrough' />
 
+Here's a walkthrough for Sign up, Login, Logout, and Reset Password (please note that there are 30 second pauses while waiting for the email to be delivered for Sign up and Reset Password):
+
+<img src='client/public/authentication.gif' title='Video Walkthrough' width='' alt='Video Walkthrough' />
+
+
 <!-- Replace this with whatever GIF tool you used! -->
 GIF created with KAP  
 <!-- Recommended tools:
