@@ -65,7 +65,8 @@ The following **optional** features are implemented:
 
 The following **additional** features are implemented:
 
-* [ ] List anything else that you added to improve the site's functionality!
+* [x] List anything else that you added to improve the site's functionality!
+User Sign Up and Login with an Email, Logout, and reset password.
 
 ## Video Walkthrough
 
